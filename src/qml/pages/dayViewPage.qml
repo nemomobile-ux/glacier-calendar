@@ -226,7 +226,8 @@ Item{
         var hourY = hourList.contentItem.height/24
         var minY = hourY/60
 
-        return hourY*currentHour+minY*currentMin
+        // The first hour is not at 0 after positionViewAtIndex()
+        return hourList.originY + hourY*currentHour + minY*currentMin
     }
 
     function calculateHeightTime(start, end) {

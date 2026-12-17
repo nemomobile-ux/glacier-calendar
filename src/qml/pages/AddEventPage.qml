@@ -22,6 +22,7 @@ import QtQuick.Controls
 
 import Nemo
 import Nemo.Controls
+import Nemo.Dialogs
 
 import org.nemomobile.calendar 1.0
 
