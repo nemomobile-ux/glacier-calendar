@@ -172,6 +172,7 @@ Item{
                 Label{
                     id: eventLabel
                     text: model.event.displayLabel
+                    color: Theme.textColorOn(eventView.color)
 
                     anchors.fill: parent;
                     anchors {
