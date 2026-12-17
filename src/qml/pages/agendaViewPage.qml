@@ -103,7 +103,7 @@ Item{
                 width: height
                 height: parent.height/2
                 radius: width/2
-                color: model.event.color
+                color: Theme.colorToTheme(model.event.color)
                 anchors.right: parent.right
                 anchors.margins: Theme.itemSpacingLarge
                 anchors.verticalCenter: parent.verticalCenter

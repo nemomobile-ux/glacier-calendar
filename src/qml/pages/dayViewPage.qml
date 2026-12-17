@@ -160,7 +160,7 @@ Item{
 
             delegate: Rectangle{
                 id: eventView
-                color: model.event.color
+                color: Theme.colorToTheme(model.event.color)
                 border.color: Theme.textColor
                 width:  (eventsRepeater.eventsWidth / getNumberOfOverlapping(model.event.startTime, model.event.endTime)) - Theme.itemSpacingExtraSmall
                 height: calculateHeightTime(model.event.startTime,model.event.endTime)
