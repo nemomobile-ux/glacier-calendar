@@ -180,7 +180,7 @@ Page{
                 id: saveButton
                 width: parent.width
                 text: qsTr("Save event")
-                enabled: summaryLabel.text != ""
+                enabled: summary.text !== ""
                 onClicked: {
                     if (oldEvent !== undefined) {
                         oldEvent.deleteEvent();
@@ -196,7 +196,6 @@ Page{
                     newEvent.location = location.text
                     newEvent.calendarUid = Calendar.defaultNotebook
 
-                    console.log("??????????????"+startDateTimeRow.selectedDate)
 
                     newEvent.save()
 
