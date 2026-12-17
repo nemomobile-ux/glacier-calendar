@@ -165,7 +165,7 @@ Item{
                 width:  (eventsRepeater.eventsWidth / getNumberOfOverlapping(model.event.startTime, model.event.endTime)) - Theme.itemSpacingExtraSmall
                 height: calculateHeightTime(model.event.startTime,model.event.endTime)
                 y: calculateYTime(model.event.startTime)
-                x: Theme.itemWidthSmall + getIndexOfOverlapping(model.event.startTime,model.event.endTime, model.event.uniqueId) * (width + Theme.itemSpacingExtraSmall)
+                x: Theme.itemWidthSmall + getIndexOfOverlapping(model.event.startTime,model.event.endTime, model.event.instanceId) * (width + Theme.itemSpacingExtraSmall)
                 z: 2
                 clip: true;
 
@@ -205,11 +205,11 @@ Item{
         return num;
     }
 
-    function getIndexOfOverlapping(start, end, uniqueId) {
+    function getIndexOfOverlapping(start, end, instanceId) {
         var num = 0;
         for (var i = 0; i < agendaModel.count; i++) {
             var event = agendaModel.get(i, AgendaModel.EventObjectRole);
-            if (event.uniqueId === uniqueId) {
+            if (event.instanceId === instanceId) {
                 break;
             }
             if (((start < event.endTime) && (start >= event.startTime)) || ((end > event.startTime) && (end <= event.endTime))) {
