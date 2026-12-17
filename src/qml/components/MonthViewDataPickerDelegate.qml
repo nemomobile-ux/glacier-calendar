@@ -35,8 +35,6 @@ import QtQuick.Controls
 import Nemo
 import Nemo.Controls
 
-import Nemo.UX.Models 1.0
-
 Item{
     id: dayCell
 
