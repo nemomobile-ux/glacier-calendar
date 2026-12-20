@@ -40,3 +40,5 @@ install(FILES glacier-calendar.desktop
 	DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/applications)
 install(DIRECTORY icons
         DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/glacier-calendar)
+install(DIRECTORY widgets/agenda
+	DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/glacier-home/widgets)

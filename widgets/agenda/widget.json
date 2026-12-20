@@ -1,0 +1,6 @@
+{
+    "name": "Calendar",
+    "icon": "/usr/share/glacier-calendar/icons/glacier-calendar.png",
+    "places": ["lockscreen", "feed"],
+    "privateData": true
+}
