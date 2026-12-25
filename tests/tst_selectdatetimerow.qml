@@ -1,6 +1,8 @@
 import QtQuick
 import QtTest
 
+import Nemo
+
 import "../src/qml/components"
 
 Item {
@@ -58,6 +60,86 @@ Item {
             inputs[1].text = "14:45"
             inputs[1].editingFinished()
             compare(Qt.formatDateTime(row.selectedDate, "yyyy-MM-dd hh:mm"), "2027-02-05 14:45")
+        }
+
+        function test_dayMonthAndYearTogether_data() {
+            return [
+                { tag: "leap day", date: "29.02.28", result: "2028-02-29 09:30" },
+                { tag: "last day of the year", date: "31.12.27", result: "2027-12-31 09:30" }
+            ]
+        }
+
+        // Day, month and year are set at once: setting them one by one in today's month and year made 29.02.28
+        // 1 March in years without 29 February
+        function test_dayMonthAndYearTogether(data) {
+            const row = createTemporaryObject(rowComponent, app, { selectedDate: new Date(2026, 11, 5, 9, 30) })
+            const inputs = fields(row)
+            inputs[0].text = data.date
+            inputs[0].editingFinished()
+            compare(Qt.formatDateTime(row.selectedDate, "yyyy-MM-dd hh:mm"), data.result)
+        }
+
+        function test_invalidInput_data() {
+            return [
+                { tag: "31 April", date: "31.04.27", time: "10:00", dateValid: false, timeValid: true },
+                { tag: "29 February 2027", date: "29.02.27", time: "10:00", dateValid: false, timeValid: true },
+                { tag: "month 13", date: "01.13.27", time: "10:00", dateValid: false, timeValid: true },
+                { tag: "day 0", date: "00.05.27", time: "10:00", dateValid: false, timeValid: true },
+                { tag: "hour 25", date: "01.05.27", time: "25:00", dateValid: true, timeValid: false },
+                { tag: "minute 99", date: "01.05.27", time: "10:99", dateValid: true, timeValid: false },
+                { tag: "no minutes", date: "01.05.27", time: "10:", dateValid: true, timeValid: false }
+            ]
+        }
+
+        // An invalid date or time is shown in red and does not change the selected date
+        function test_invalidInput(data) {
+            const row = createTemporaryObject(rowComponent, app, { selectedDate: new Date(2026, 11, 5, 9, 30) })
+            const inputs = fields(row)
+            inputs[0].text = data.date
+            inputs[1].text = data.time
+            inputs[1].editingFinished()
+            verify(!row.acceptableInput)
+            compare(Qt.formatDateTime(row.selectedDate, "yyyy-MM-dd hh:mm"), "2026-12-05 09:30")
+            compare(Qt.colorEqual(inputs[0].color, Theme.destructiveColor), !data.dateValid)
+            compare(Qt.colorEqual(inputs[1].color, Theme.destructiveColor), !data.timeValid)
+        }
+
+        // A date of an all-day event does not depend on the hidden time
+        function test_dateOnlyIgnoresTime() {
+            const row = createTemporaryObject(rowComponent, app, { selectTime: false })
+            const inputs = fields(row)
+            inputs[1].text = "99:99"
+            inputs[0].text = "29.02.28"
+            inputs[0].editingFinished()
+            verify(row.acceptableInput)
+            compare(Qt.formatDate(row.selectedDate, "yyyy-MM-dd"), "2028-02-29")
+        }
+
+        function typeDigits(digits) {
+            for (const digit of digits) {
+                keyClick(digit)
+            }
+        }
+
+        // Typed digits: the mask adds the dots and the colon
+        function test_typedDigits() {
+            const row = createTemporaryObject(rowComponent, app, { selectedDate: new Date(2026, 11, 5, 9, 30) })
+            const inputs = fields(row)
+            for (const input of inputs) {
+                compare(input.inputMethodHints, Qt.ImhDigitsOnly)
+            }
+            inputs[0].forceActiveFocus()
+            inputs[0].cursorPosition = 0
+            typeDigits("300427")
+            keyClick(Qt.Key_Return)
+            compare(inputs[0].text, "30.04.27")
+            inputs[1].forceActiveFocus()
+            inputs[1].cursorPosition = 0
+            typeDigits("2599")
+            keyClick(Qt.Key_Return)
+            compare(inputs[1].text, "25:99")
+            verify(!row.acceptableInput)
+            compare(Qt.formatDateTime(row.selectedDate, "yyyy-MM-dd hh:mm"), "2027-04-30 09:30")
         }
 
         function test_dateOnly() {
