@@ -6,6 +6,8 @@ TESTS=$(dirname "$(realpath "$0")")
 FAILED=0
 # valgrind reports false errors in the code that QRegularExpression generates
 export QT_ENABLE_REGEXP_JIT=0
+# The modules in tests/imports replace the calendar plugin, as in the ctest environment of tst_qml
+export QML_IMPORT_PATH="$TESTS/imports"
 for test in "$BUILD_DIR"/tests/{tst,ut}_*; do
     [ -x "$test" ] && [ -f "$test" ] || continue
     name=$(basename "$test")
