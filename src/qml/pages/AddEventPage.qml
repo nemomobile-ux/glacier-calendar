@@ -180,7 +180,7 @@ Page{
                 id: saveButton
                 width: parent.width
                 text: qsTr("Save event")
-                enabled: summary.text !== ""
+                enabled: summary.text !== "" && startDateTimeRow.acceptableInput && endDateTimeRow.acceptableInput
                 onClicked: {
                     if (oldEvent !== undefined) {
                         oldEvent.deleteEvent();

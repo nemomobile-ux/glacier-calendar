@@ -27,6 +27,8 @@ Row{
     id: dateTimeRow
     property date selectedDate: new Date()
     property bool selectTime: true
+    readonly property bool acceptableInput: dateFromText(selectDateLabel.text) !== null
+                                            && (!selectTime || timeFromText(selectTimeLabel.text) !== null)
 
     spacing: Theme.itemSpacingSmall
 
@@ -49,7 +51,8 @@ Row{
             id: selectDateLabel
             text: app.formatDate(selectedDate)
             inputMask: "99.99.99"
-            inputMethodHints: Qt.ImhDate
+            inputMethodHints: Qt.ImhDigitsOnly
+            color: dateTimeRow.dateFromText(selectDateLabel.text) !== null ? Theme.textColor : Theme.destructiveColor
             onEditingFinished: dateTimeRow.formatDate()
             width: parent.width - selectDateImage.width - 2*Theme.itemSpacingSmall
         }
@@ -79,7 +82,8 @@ Row{
 
             visible: selectTime
             inputMask: "99:99"
-            inputMethodHints: Qt.ImhTime
+            inputMethodHints: Qt.ImhDigitsOnly
+            color: dateTimeRow.timeFromText(selectTimeLabel.text) !== null ? Theme.textColor : Theme.destructiveColor
             width: parent.width - selectTimeImage.width - 2*Theme.itemSpacingSmall
 
 
@@ -87,19 +91,39 @@ Row{
         }
     }
 
+    // Midnight of the day in the text "dd.mm.yy", or null for a day that does not exist
+    function dateFromText(text) {
+        const parts = text.split(".")
+        if (parts.length !== 3 || parts[2].length !== 2) {
+            return null
+        }
+        const day = Number(parts[0])
+        const month = Number(parts[1]) - 1
+        const date = new Date(2000 + Number(parts[2]), month, day)
+        if (date.getDate() !== day || date.getMonth() !== month) {
+            return null
+        }
+        return date
+    }
+
+    // [hours, minutes] of the text "hh:mm", or null
+    function timeFromText(text) {
+        const match = /^([01]?[0-9]|2[0-3]):([0-5][0-9])$/.exec(text)
+        if (match === null) {
+            return null
+        }
+        return [Number(match[1]), Number(match[2])]
+    }
+
     function formatDate() {
-        var fDate = selectDateLabel.text.split(".");
-        var fTime = selectTimeLabel.text.split(":");
-        var nD = new Date()
-        nD.setDate(fDate[0])
-        nD.setMonth(fDate[1]-1)
-        nD.setFullYear("20"+fDate[2])
-        nD.setHours(fTime[0])
-        nD.setMinutes(fTime[1])
-        nD.setSeconds(0)
-
-console.log(nD)
-
-        selectedDate = nD
+        if (!acceptableInput) {
+            return
+        }
+        const date = dateFromText(selectDateLabel.text)
+        const time = timeFromText(selectTimeLabel.text)
+        if (time !== null) {
+            date.setHours(time[0], time[1])
+        }
+        selectedDate = date
     }
 }
