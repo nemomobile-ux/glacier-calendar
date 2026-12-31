@@ -77,22 +77,74 @@ Item{
         currentTimeLine.y = calculateYTime(new Date())
     }
 
-    Text {
-        anchors.right: parent.right
-        anchors.top: parent.top;
-        anchors.rightMargin: Theme.itemSpacingSmall
-        anchors.topMargin: Theme.itemSpacingSmall
+    // The previous and the next day, as the month view moves between months
+    function changeDay(step) {
+        const date = dayViewPage.viewedDate
+        dayViewPage.viewedDate = new Date(date.getFullYear(), date.getMonth(), date.getDate() + step)
+    }
 
-        text: viewedDate.toLocaleDateString()
-        z: 1
-        font.pixelSize: Theme.fontSizeTiny
-        color: Theme.textColor
+    Item {
+        id: header
+        width: parent.width
+        height: Theme.itemHeightLarge
+
+        Image {
+            id: previousDay
+            width: Theme.itemHeightMedium
+            height: width
+            anchors {
+                left: parent.left
+                leftMargin: (Theme.itemHeightLarge - Theme.itemHeightMedium) / 2
+                verticalCenter: parent.verticalCenter
+            }
+            source: "image://theme/caret-left?" + Theme.textColor
+
+            MouseArea {
+                anchors.fill: parent
+                onClicked: dayViewPage.changeDay(-1)
+            }
+        }
+
+        Label {
+            anchors {
+                left: previousDay.right
+                right: nextDay.left
+                verticalCenter: parent.verticalCenter
+            }
+            text: dayViewPage.viewedDate.toLocaleDateString()
+            font.pixelSize: Theme.fontSizeMedium
+            color: Theme.textColor
+            horizontalAlignment: Text.AlignHCenter
+            elide: Text.ElideRight
+        }
+
+        Image {
+            id: nextDay
+            width: Theme.itemHeightMedium
+            height: width
+            anchors {
+                right: parent.right
+                rightMargin: (Theme.itemHeightLarge - Theme.itemHeightMedium) / 2
+                verticalCenter: parent.verticalCenter
+            }
+            source: "image://theme/caret-right?" + Theme.textColor
+
+            MouseArea {
+                anchors.fill: parent
+                onClicked: dayViewPage.changeDay(1)
+            }
+        }
     }
 
     ListView {
         id: hourList
         clip: true
-        anchors.fill: parent
+        anchors {
+            top: header.bottom
+            left: parent.left
+            right: parent.right
+            bottom: parent.bottom
+        }
 
         model: hourModel
 
