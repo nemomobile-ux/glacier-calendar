@@ -142,6 +142,28 @@ Item {
             compare(Qt.formatDateTime(row.selectedDate, "yyyy-MM-dd hh:mm"), "2027-04-30 09:30")
         }
 
+        // The Image children that show a theme icon
+        function themeIcons(item) {
+            let found = []
+            for (const child of item.children) {
+                if (child.source !== undefined && child.source.toString().startsWith("image://theme/")) {
+                    found.push(child)
+                }
+                found = found.concat(themeIcons(child))
+            }
+            return found
+        }
+
+        // Theme icons are white files: the calendar and clock icons ask for the text color, to show in a light theme
+        function test_iconsInTextColor() {
+            const row = createTemporaryObject(rowComponent, app)
+            const icons = themeIcons(row)
+            compare(icons.length, 2)
+            for (const icon of icons) {
+                verify(icon.source.toString().endsWith("?" + Theme.textColor), icon.source)
+            }
+        }
+
         function test_dateOnly() {
             const row = createTemporaryObject(rowComponent, app, { selectTime: false })
             const inputs = fields(row)

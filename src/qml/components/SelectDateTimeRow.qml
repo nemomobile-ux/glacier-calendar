@@ -42,7 +42,7 @@ Row{
             id: selectDateImage
             height: selectDateLabel.height-Theme.itemSpacingSmall*2
             width: height
-            source: "image://theme/calendar-alt"
+            source: "image://theme/calendar-alt?" + Theme.textColor
 
             anchors.bottom: parent.bottom
         }
@@ -69,7 +69,7 @@ Row{
             id: selectTimeImage
             height: selectTimeLabel.height-Theme.itemSpacingSmall*2
             width: height
-            source: "image://theme/clock"
+            source: "image://theme/clock?" + Theme.textColor
 
             visible: selectTime
 
