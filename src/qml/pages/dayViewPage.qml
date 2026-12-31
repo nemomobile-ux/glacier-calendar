@@ -72,7 +72,7 @@ Item{
         var currentDate = new Date();
         if(isToday) {
             currentTimeInd.visible = true
-            hourList.positionViewAtIndex(dayViewPage.viewedDate.getHours(), ListView.Center)
+            showCurrentHour()
         }
         currentTimeLine.y = calculateYTime(new Date())
     }
@@ -95,6 +95,8 @@ Item{
         anchors.fill: parent
 
         model: hourModel
+        // The position for the old height can leave the current hour off screen, for example after a rotation
+        onHeightChanged: dayViewPage.showCurrentHour()
 
         delegate: Column {
             id: hourColumn
@@ -229,6 +231,12 @@ Item{
 
         // The first hour is not at 0 after positionViewAtIndex()
         return hourList.originY + hourY*currentHour + minY*currentMin
+    }
+
+    function showCurrentHour() {
+        if(isToday) {
+            hourList.positionViewAtIndex(new Date().getHours(), ListView.Center)
+        }
     }
 
     function calculateHeightTime(start, end) {
