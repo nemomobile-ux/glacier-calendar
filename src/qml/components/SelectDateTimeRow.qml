@@ -34,17 +34,16 @@ Row{
 
     Row {
         id: selectDateRow
-        height: parent.height
         spacing: Theme.itemSpacingSmall
         width: parent.width/2 - spacing
 
         Image {
             id: selectDateImage
-            height: selectDateLabel.height-Theme.itemSpacingSmall*2
+            height: Theme.itemHeightExtraSmall
             width: height
             source: "image://theme/calendar-alt"
 
-            anchors.bottom: parent.bottom
+            anchors.verticalCenter: parent.verticalCenter
         }
 
         TextField{
@@ -60,20 +59,19 @@ Row{
 
     Row {
         id: selectTimeRow
-        height: parent.height
         spacing: Theme.itemSpacingSmall
         width: parent.width/2 - spacing
 
 
         Image {
             id: selectTimeImage
-            height: selectTimeLabel.height-Theme.itemSpacingSmall*2
+            height: Theme.itemHeightExtraSmall
             width: height
             source: "image://theme/clock"
 
             visible: selectTime
 
-            anchors.bottom: parent.bottom
+            anchors.verticalCenter: parent.verticalCenter
         }
 
         TextField{

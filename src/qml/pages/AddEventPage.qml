@@ -110,7 +110,6 @@ Page{
             SelectDateTimeRow{
                 id: startDateTimeRow
                 width: startLabel.width
-                height: startLabel.height
 
                 selectedDate: (oldEvent !== undefined) ? oldEvent.startTime : curentDate;
                 selectTime: !allDay.checked
@@ -125,7 +124,6 @@ Page{
             SelectDateTimeRow{
                 id: endDateTimeRow
                 width: startLabel.width
-                height: startLabel.height
 
                 selectedDate: (oldEvent !== undefined) ? oldEvent.endTime :  new Date(startDateTimeRow.selectedDate.getTime() + 60*60*1000)
                 selectTime: !allDay.checked
