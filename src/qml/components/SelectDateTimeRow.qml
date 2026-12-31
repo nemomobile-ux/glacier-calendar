@@ -49,8 +49,9 @@ Row{
 
         TextField{
             id: selectDateLabel
-            text: app.formatDate(selectedDate)
-            inputMask: "99.99.99"
+            // The same format as dateFromText() reads, with the year in four digits
+            text: Qt.formatDate(selectedDate, "dd.MM.yyyy")
+            inputMask: "99.99.9999"
             inputMethodHints: Qt.ImhDigitsOnly
             color: dateTimeRow.dateFromText(selectDateLabel.text) !== null ? Theme.textColor : Theme.destructiveColor
             onEditingFinished: dateTimeRow.formatDate()
@@ -91,15 +92,15 @@ Row{
         }
     }
 
-    // Midnight of the day in the text "dd.mm.yy", or null for a day that does not exist
+    // Midnight of the day in the text "dd.mm.yyyy", or null for a day that does not exist
     function dateFromText(text) {
         const parts = text.split(".")
-        if (parts.length !== 3 || parts[2].length !== 2) {
+        if (parts.length !== 3 || parts[2].length !== 4) {
             return null
         }
         const day = Number(parts[0])
         const month = Number(parts[1]) - 1
-        const date = new Date(2000 + Number(parts[2]), month, day)
+        const date = new Date(Number(parts[2]), month, day)
         if (date.getDate() !== day || date.getMonth() !== month) {
             return null
         }
