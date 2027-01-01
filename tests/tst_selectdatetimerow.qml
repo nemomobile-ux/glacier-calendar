@@ -10,11 +10,7 @@ Item {
     width: 600
     height: 100
 
-    // The component takes these functions from the window of the app
-    function formatDate(date) {
-        return Qt.formatDate(date, "dd.MM.yy")
-    }
-
+    // The component takes this function from the window of the app
     function formatTime(date) {
         return Qt.formatTime(date, "hh:mm")
     }
@@ -45,18 +41,19 @@ Item {
             return found
         }
 
+        // The year has four digits: "31.12.26" did not say the century
         function test_showsDateAndTime() {
             const row = createTemporaryObject(rowComponent, app, { selectedDate: new Date(2026, 11, 5, 9, 30) })
             const inputs = fields(row)
             compare(inputs.length, 2)
-            compare(inputs[0].text, "05.12.26")
+            compare(inputs[0].text, "05.12.2026")
             compare(inputs[1].text, "09:30")
         }
 
         function test_editedText() {
             const row = createTemporaryObject(rowComponent, app)
             const inputs = fields(row)
-            inputs[0].text = "05.02.27"
+            inputs[0].text = "05.02.2027"
             inputs[1].text = "14:45"
             inputs[1].editingFinished()
             compare(Qt.formatDateTime(row.selectedDate, "yyyy-MM-dd hh:mm"), "2027-02-05 14:45")
@@ -64,8 +61,8 @@ Item {
 
         function test_dayMonthAndYearTogether_data() {
             return [
-                { tag: "leap day", date: "29.02.28", result: "2028-02-29 09:30" },
-                { tag: "last day of the year", date: "31.12.27", result: "2027-12-31 09:30" }
+                { tag: "leap day", date: "29.02.2028", result: "2028-02-29 09:30" },
+                { tag: "last day of the year", date: "31.12.2027", result: "2027-12-31 09:30" }
             ]
         }
 
@@ -81,13 +78,14 @@ Item {
 
         function test_invalidInput_data() {
             return [
-                { tag: "31 April", date: "31.04.27", time: "10:00", dateValid: false, timeValid: true },
-                { tag: "29 February 2027", date: "29.02.27", time: "10:00", dateValid: false, timeValid: true },
-                { tag: "month 13", date: "01.13.27", time: "10:00", dateValid: false, timeValid: true },
-                { tag: "day 0", date: "00.05.27", time: "10:00", dateValid: false, timeValid: true },
-                { tag: "hour 25", date: "01.05.27", time: "25:00", dateValid: true, timeValid: false },
-                { tag: "minute 99", date: "01.05.27", time: "10:99", dateValid: true, timeValid: false },
-                { tag: "no minutes", date: "01.05.27", time: "10:", dateValid: true, timeValid: false }
+                { tag: "31 April", date: "31.04.2027", time: "10:00", dateValid: false, timeValid: true },
+                { tag: "29 February 2027", date: "29.02.2027", time: "10:00", dateValid: false, timeValid: true },
+                { tag: "month 13", date: "01.13.2027", time: "10:00", dateValid: false, timeValid: true },
+                { tag: "day 0", date: "00.05.2027", time: "10:00", dateValid: false, timeValid: true },
+                { tag: "hour 25", date: "01.05.2027", time: "25:00", dateValid: true, timeValid: false },
+                { tag: "minute 99", date: "01.05.2027", time: "10:99", dateValid: true, timeValid: false },
+                { tag: "no minutes", date: "01.05.2027", time: "10:", dateValid: true, timeValid: false },
+                { tag: "two-digit year", date: "01.05.27", time: "10:00", dateValid: false, timeValid: true }
             ]
         }
 
@@ -109,7 +107,7 @@ Item {
             const row = createTemporaryObject(rowComponent, app, { selectTime: false })
             const inputs = fields(row)
             inputs[1].text = "99:99"
-            inputs[0].text = "29.02.28"
+            inputs[0].text = "29.02.2028"
             inputs[0].editingFinished()
             verify(row.acceptableInput)
             compare(Qt.formatDate(row.selectedDate, "yyyy-MM-dd"), "2028-02-29")
@@ -130,9 +128,9 @@ Item {
             }
             inputs[0].forceActiveFocus()
             inputs[0].cursorPosition = 0
-            typeDigits("300427")
+            typeDigits("30042027")
             keyClick(Qt.Key_Return)
-            compare(inputs[0].text, "30.04.27")
+            compare(inputs[0].text, "30.04.2027")
             inputs[1].forceActiveFocus()
             inputs[1].cursorPosition = 0
             typeDigits("2599")
