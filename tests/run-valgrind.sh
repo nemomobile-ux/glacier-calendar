@@ -6,6 +6,8 @@ TESTS=$(dirname "$(realpath "$0")")
 FAILED=0
 # valgrind reports false errors in the code that QRegularExpression generates
 export QT_ENABLE_REGEXP_JIT=0
+# The stubs stand in for nemo-qml-plugin-calendar, as in tests/CMakeLists.txt
+export QML_IMPORT_PATH=$TESTS/stubs
 for test in "$BUILD_DIR"/tests/{tst,ut}_*; do
     [ -x "$test" ] && [ -f "$test" ] || continue
     name=$(basename "$test")
