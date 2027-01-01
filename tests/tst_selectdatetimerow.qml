@@ -24,6 +24,15 @@ Item {
         }
     }
 
+    // As in AddEventPage: no height set
+    Component {
+        id: autoHeightComponent
+
+        SelectDateTimeRow {
+            width: 600
+        }
+    }
+
     TestCase {
         name: "SelectDateTimeRow"
         when: windowShown
@@ -48,6 +57,27 @@ Item {
             compare(inputs.length, 2)
             compare(inputs[0].text, "05.12.2026")
             compare(inputs[1].text, "09:30")
+        }
+
+        // The row takes the height of its text fields, so the next item in a column does not overlap them, and
+        // the icons next to the fields are not tiny. The page gave the row the height of a label: the fields
+        // reached into the next label and the icons, the field height minus two spacings, were 8 px high.
+        function test_heightFitsFields() {
+            const row = createTemporaryObject(autoHeightComponent, app)
+            const inputs = fields(row)
+            compare(inputs.length, 2)
+            for (const input of inputs) {
+                const fieldBottom = input.mapToItem(row, 0, input.height).y
+                verify(fieldBottom <= row.height, "field ends at " + fieldBottom + ", row height " + row.height)
+                for (const sibling of input.parent.children) {
+                    if (sibling === input) {
+                        continue
+                    }
+                    verify(sibling.height >= input.height / 2, "icon " + sibling.height + ", field " + input.height)
+                    const iconBottom = sibling.mapToItem(row, 0, sibling.height).y
+                    verify(iconBottom <= row.height, "icon ends at " + iconBottom + ", row height " + row.height)
+                }
+            }
         }
 
         function test_editedText() {
