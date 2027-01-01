@@ -9,3 +9,8 @@ Name[pl]=Kalendarz
 Name[ru]=Календарь
 Name[de]=Kalender
 Name[ar]=التقويم
+
+[X-Sailjail]
+Permissions=Calendar
+OrganizationName=org.nemomobile
+ApplicationName=glacier-calendar
