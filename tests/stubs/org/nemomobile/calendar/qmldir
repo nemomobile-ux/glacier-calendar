@@ -1,0 +1,3 @@
+module org.nemomobile.calendar
+AgendaModel 1.0 AgendaModel.qml
+singleton QtDate 1.0 QtDate.qml
